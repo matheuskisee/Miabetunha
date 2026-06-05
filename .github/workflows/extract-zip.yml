@@ -21,7 +21,8 @@ jobs:
         run: |
           unzip -o mia-ai.zip
           mv mia-ai/* .
-          rmdir mia-ai
+          mv mia-ai/.[^.]* . 2>/dev/null || true
+          rm -rf mia-ai
       
       - name: Commit extracted files
         run: |
